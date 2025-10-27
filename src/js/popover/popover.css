@@ -1,0 +1,73 @@
+
+/* body {
+  min-height: 100vh;
+  margin: 0;
+} */
+
+.form-popover {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh; 
+  background-color: #f4f4f4;
+  position: relative;  
+}
+
+
+.button-popover {
+  display: inline-block;
+  padding: 16px 32px;
+  font-size: 16px;
+  border: none;
+  background-color: rgb(227, 81, 81);
+  color: #fff;
+  cursor: pointer;
+}
+
+.button-popover:hover {
+  background-color: red;
+}
+
+.popover {
+  position: absolute;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  padding: 16px;
+  width: 280px;
+  font-family: Arial, sans-serif;
+  z-index: 1000;
+  display: none;
+  pointer-events: auto; /* Разрешаем взаимодействия внутри поп‑вера */
+}
+
+.popover.show {
+  display: block;
+}
+
+.popover__title {
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: #646060;
+  background-color: #ebecef;
+  padding: 12px;
+  border-bottom: 1px solid #ccc;
+}
+
+.popover__content {
+  font-size: 14px;
+  color: #555;
+  line-height: 1.4;
+  background-color: #fff;
+  padding: 16px;
+}
+
+
+@media (max-width: 768px) {
+  .popover {
+    width: 90%;
+    max-width: 300px;
+  }
+}
