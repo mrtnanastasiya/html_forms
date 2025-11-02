@@ -30,15 +30,23 @@ export default class Popover {
   createPopover() {
     const container = document.querySelector(".popover-container");
 
+    // Если контейнер не найден — не создаём попвер
+    if (!container) {
+      console.warn(
+        "Контейнер .popover-container не найден. Попвер не будет создан.",
+      );
+      return;
+    }
+
     this.popoverElement = document.createElement("div");
     this.popoverElement.className = "popover";
 
     this.popoverElement.innerHTML = `
-      <div class="popover__title">${this.title}</div>
-      <div class="popover__content">${this.content}</div>
-    `;
+    <div class="popover__title">${this.title}</div>
+    <div class="popover__content">${this.content}</div>
+  `;
 
-    container.appendChild(this.popoverElement);
+    container.append(this.popoverElement);
   }
 
   /**
@@ -59,19 +67,22 @@ export default class Popover {
   showPopover() {
     // Получаем координаты кнопки
     const buttonRect = this.button.getBoundingClientRect();
-    const containerRect = document
-      .querySelector(".popover-container")
-      .getBoundingClientRect();
+    const button = this.button;
+    console.log(buttonRect);
+
+    //  const containerRect = document
+    //   .querySelector(".popover-container")
+    //   .getBoundingClientRect();
+    //   console.log(containerRect);
 
     // Центрируем попвер относительно кнопки
-    const popoverWidth = this.popoverElement.offsetWidth;
-    const left =
-      buttonRect.left -
-      containerRect.left +
-      (buttonRect.width - popoverWidth) / 2;
+    const popoverWidth = 314;
+
+    const left = buttonRect.left - (popoverWidth - button.offsetWidth) / 2;
 
     this.popoverElement.style.left = `${left}px`;
-    this.popoverElement.style.top = `${buttonRect.bottom + 8}px`;
+
+    this.popoverElement.style.top = `${buttonRect.bottom - 230}px`;
 
     this.popoverElement.classList.add("show");
   }
@@ -88,7 +99,8 @@ export default class Popover {
    */
   destroy() {
     if (this.popoverElement) {
-      this.popoverElement.remove();
+      this.popoverElement.remove(); // Удалили элемент из Dom
+      this.popoverElement = null; // Обнуляем ссылку
     }
   }
 }

@@ -1,4 +1,4 @@
-# Webpack5
 
-[Руководство по настройке Webpack](https://webpack.js.org/guides/)
-[Руководство по настройке GitHub Actions](https://docs.github.com/en/actions/quickstart)
+BADGES: 
+
+[![Build status](https://ci.appveyor.com/api/projects/status/2vdtl9g0dg4qrkpd?svg=true)](https://ci.appveyor.com/project/mrtnanastasiya/html-forms)

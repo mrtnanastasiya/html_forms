@@ -15,6 +15,6 @@ document.addEventListener("DOMContentLoaded", () => {
     "Popover Title",
     "And here's some amazing content. It's very engaging. Right?",
   );
-  
+
   window.popoverInstance = popover;
 });
